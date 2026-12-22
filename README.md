@@ -1,16 +1,34 @@
-# React + Vite
+# Real estate CRM demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A front-end demo of a CRM for a fictional real estate company, in React. It has no backend: all people,
+companies and numbers are sample data, and changes are gone after a reload.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Three roles, manager, team leader and sales staff; each role sees its own pages and records
+- Pages for leads, customers, properties, deals, activities, team, reports, notifications and approvals
+- Forms to add a lead, add a customer and plan a visit
+- English and Arabic interface, with right-to-left layout for Arabic
 
-## React Compiler
+It is a demo: you choose a sample user instead of logging in, some texts exist only in English, and some
+buttons, such as Approve and Reject, do nothing yet.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+You need Node.js 20.19 or newer, or 22.12 or newer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/yousefmfawzy/crm-frontend.git
+cd crm-frontend
+npm install
+npm run dev
+```
+
+Open the address that the command prints.
+
+## Where to look
+
+- [src/App.jsx](src/App.jsx): the pages, the forms and the rules for what each role sees
+- [src/mockData.js](src/mockData.js): the sample data
+
+There are no automated tests. `npm run build` checks that the project builds.

@@ -117,10 +117,10 @@ const initialLeadForm = {
 }
 
 const initialVisitForm = {
-  customerId: 'CU-2001',
+  customerId: '',
   date: '18 Mar 2026',
   time: '12:00',
-  propertyId: 'PR-501',
+  propertyId: '',
   note: '',
 }
 
@@ -176,7 +176,10 @@ function App() {
     }
 
     if (session.role === 'leader') {
-      return teamSeed.filter((member) => member.leaderId === session.userId).map((member) => member.id)
+      return [
+        ...teamSeed.filter((member) => member.leaderId === session.userId).map((member) => member.id),
+        session.userId,
+      ]
     }
 
     return [session.userId]
@@ -320,7 +323,17 @@ function App() {
   const quickAction = {
     leads: { label: ui.addLead, onClick: () => setLeadModalOpen(true) },
     customers: { label: ui.addCustomer, onClick: () => setCustomerModalOpen(true) },
-    activities: { label: ui.scheduleVisit, onClick: () => setVisitModalOpen(true) },
+    activities: {
+      label: ui.scheduleVisit,
+      onClick: () => {
+        setVisitForm({
+          ...initialVisitForm,
+          customerId: visibleCustomers[0]?.id ?? '',
+          propertyId: visibleProperties[0]?.id ?? '',
+        })
+        setVisitModalOpen(true)
+      },
+    },
   }[activePage]
 
   const handleLogin = () => {
@@ -359,7 +372,7 @@ function App() {
 
     const nextLead = {
       ...leadForm,
-      id: `LD-${1040 + leads.length + 1}`,
+      id: `LD-${1042 + leads.length}`,
       lastContact: 'Just now',
       reminder: leadForm.reminder || 'Follow up within 24 hours',
     }
@@ -741,6 +754,7 @@ function App() {
           <label className="field">
             <span>Customer</span>
             <select
+              required
               value={visitForm.customerId}
               onChange={(event) => setVisitForm({ ...visitForm, customerId: event.target.value })}
             >
@@ -762,6 +776,7 @@ function App() {
           <label className="field">
             <span>Property</span>
             <select
+              required
               value={visitForm.propertyId}
               onChange={(event) => setVisitForm({ ...visitForm, propertyId: event.target.value })}
             >
